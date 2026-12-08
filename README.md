@@ -1,23 +1,25 @@
-# **[ 서울에스병원 종합 시스템 ]**
+# 🏥 서울에스병원 종합 시스템
 
----
+> KDT 선도기업형 훈련과정 **[에스트래픽] 스마트 모빌리티 DX Academy** 중간 프로젝트 (4인 팀) · **임동현 (팀장)**
 
-## *KDT 선도기업형 훈련과정*
-## *[에스트래픽] 스마트 모빌리티 DX Academy*
+OCR 기반 차량 번호판 자동 판독으로 입·출차를 처리하고, 진료 예약과 민원(VOC)을 권한별로 관리하는 스마트 병원 웹 시스템입니다. (Spring Boot + Vue)
+
+- 번호판 OCR 전처리 8가지 조합을 비교해, 완벽 + 부분 일치가 가장 높은 조합(**90.3%**, 완벽 일치 69.8%)을 골랐습니다.
+- 이 프로젝트의 확장 계획은 [최종 프로젝트](https://github.com/DongHyun0521/MBC_final_project_back_end)에서 YOLO 번호판 인식, 주차 수요 예측, EV 충전 연동으로 이어졌습니다.
 
 ---
 
 ## 목차
-### 1. 폴더 설명
-### 2. 팀원 역할
-### 3. 프로젝트 개요
-### 4. 프로젝트 주요 기능
-### 5. 개발 스택
-### 6. ERD
-### 7. 사용자 권한별 핵심 기능
-### 8. OCR 프로세스
-### 9. 실행 방법
-### 10. 서비스 확장 계획
+1. 폴더 설명
+2. 팀원 역할
+3. 프로젝트 개요
+4. 프로젝트 주요 기능
+5. 개발 스택
+6. ERD
+7. 사용자 권한별 핵심 기능
+8. OCR 프로세스
+9. 실행 방법
+10. 서비스 확장 계획
 
 ---
 
@@ -37,7 +39,7 @@
 
 - 임소리
 1. 사용자 접점 서비스(Web/Kiosk) 통합 프론트 엔드 개발 및 UI 설계
-3. 발표 자료 작성
+2. 발표 자료 작성
 
 - 오종석
 1. 주차장 시스템 백 엔드 구축
@@ -52,7 +54,7 @@
 ### 3. 프로젝트 개요
 1. 서비스  
 OCR 기반 입·출차 시스템 운영 및 예약·민원 통합 관리를 지원하는 스마트 병원 솔루션
-3. 기획 배경  
+2. 기획 배경  
 웹 통합 병원 시스템 고도화 및 차량 번호판 인식 프로세스 선행 연구를 통한 병원 솔루션 구현
 3. 기획 목적  
 환자 중심 서비스 접근성·편의성 강화 및 고도화된 보안 기반 행정 최적화
@@ -133,7 +135,9 @@ OCR 기반 입·출차 시스템 운영 및 예약·민원 통합 관리를 지�
 5. 터미널 ➔ 새 터미널 ➔ powershell ➔ **Command Prompt (cmd)**
 6. **cd 260126-project** (cd 26*) ➔ **npm run dev**
 
-**LOMBOK 적용 방법**
+<details>
+<summary><b>LOMBOK 적용 방법</b></summary>
+
 1. C:\Users\사용자이름\.m2\repository\org\projectlombok\lombok\버전\ **lombok-xxx.jar 실행**
 2. 왼쪽 하단의 **[Specify location...]** 버튼 클릭
 3. **SpringToolsForEclipse.exe** (SpringToolSuite4.exe) 선택
@@ -141,12 +145,15 @@ OCR 기반 입·출차 시스템 운영 및 예약·민원 통합 관리를 지�
 5. **SpringToolsForEclipse** 다시 실행
 6. **Project ➔ Clean**
 
+**또는**
 
 1. C:\Users\사용자이름\.m2\repository\org\projectlombok\lombok\버전\ **lombok-xxx.jar 복사**
 2. C:\sts-5.0.1.RELEASE\ 로 이동 후, **lombok.jar 붙여넣기** (SpringToolsForEclipse.exe와 lombok.jar 나란히)
 3. **SpringToolsForEclipse.ini** 메모장으로 실행
 4. 맨 아랫줄에 **-javaagent:lombok.jar** (-javaagent:C:\sts-5.0.1.RELEASE\lombok.jar) 붙여넣기
 5. **SpringToolsForEclipse** 다시 실행
+
+</details>
 
 ---
 
