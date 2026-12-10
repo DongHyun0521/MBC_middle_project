@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### 테스트 데이터 (AI Hub, 재배포 불가) ###
+license_plates_AIhub/
+_license_plates_AIhub/

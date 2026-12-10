@@ -1,6 +1,6 @@
 # 🏥 서울에스병원 종합 시스템
 
-> KDT 선도기업형 훈련과정 **[에스트래픽] 스마트 모빌리티 DX Academy** 중간 프로젝트 (4인 팀) · **임동현 (팀장)**
+> KDT 선도기업형 훈련과정 **[에스트래픽] 스마트 모빌리티 DX Academy** 중간 프로젝트 (2026.01 ~ 2026.02, 4인 팀) · **임동현 (팀장)**
 
 OCR 기반 차량 번호판 자동 판독으로 입·출차를 처리하고, 진료 예약과 민원(VOC)을 권한별로 관리하는 스마트 병원 웹 시스템입니다. (Spring Boot + Vue)
 
@@ -10,16 +10,16 @@ OCR 기반 차량 번호판 자동 판독으로 입·출차를 처리하고, 진
 ---
 
 ## 목차
-1. 폴더 설명
-2. 팀원 역할
-3. 프로젝트 개요
-4. 프로젝트 주요 기능
-5. 개발 스택
-6. ERD
-7. 사용자 권한별 핵심 기능
-8. OCR 프로세스
-9. 실행 방법
-10. 서비스 확장 계획
+1. [폴더 설명](#1-폴더-설명)
+2. [팀원 역할](#2-팀원-역할)
+3. [프로젝트 개요](#3-프로젝트-개요)
+4. [프로젝트 주요 기능](#4-프로젝트-주요-기능)
+5. [개발 스택](#5-개발-스택)
+6. [ERD](#6-erd)
+7. [사용자 권한별 핵심 기능](#7-사용자-권한별-핵심-기능)
+8. [OCR 프로세스](#8-ocr-프로세스)
+9. [실행 방법](#9-실행-방법)
+10. [서비스 확장 계획](#10-서비스-확장-계획)
 
 ---
 
@@ -125,33 +125,30 @@ OCR 기반 입·출차 시스템 운영 및 예약·민원 통합 관리를 지�
 | 확대x2, 딜레이션, 명암 조절, 패딩 | 89.9% | 69.5% | 20.4% |
 | 확대x2, 색상 반전, 패딩 | 78.0% | 67.1% | 10.9% |
 
+- 정확도는 [`OcrAccuracyTest`](middleProject/src/test/java/com/mbc/mid/OcrAccuracyTest.java)로 측정했습니다. 파일 이름(차량번호)을 정답으로 삼아, OCR 결과가 번호 전체와 같으면 완벽 일치, 뒤 4자리만 맞으면 부분 일치로 셉니다.
+- 테스트에 쓴 번호판 이미지는 AI Hub 데이터라 재배포할 수 없어서 저장소에서 뺐습니다. AI Hub에서 번호판 이미지를 받아 `차량번호.jpg` 이름으로 `middleProject/license_plates_AIhub/`에 넣으면 같은 테스트를 돌릴 수 있습니다.
+
 ---
 
 ### 9. 실행 방법
-1. **Spring Tools for Eclipse** 실행
-2. **middleProject** 선택
-3. src/main/java ➔ com/mbc/mid ➔ **MiddleProjectApplication.java** 실행 (초록색 시작 버튼 Run middleProject)
-4. **Visual Studio Code** 실행
-5. 터미널 ➔ 새 터미널 ➔ powershell ➔ **Command Prompt (cmd)**
-6. **cd 260126-project** (cd 26*) ➔ **npm run dev**
+**준비**: JDK 17 이상, PostgreSQL, Node.js, Spring Tools for Eclipse(STS), Visual Studio Code
+
+1. **DB 만들기**: PostgreSQL에 `mydb` 데이터베이스를 만들고 `middleProject/src/main/java/sqls/middleProject.sql`을 실행해 테이블과 기본 데이터(부서, 주차 위치 등)를 넣습니다.
+2. **접속 정보**: `middleProject/src/main/resources/application.properties`의 DB 계정·비밀번호를 자기 환경에 맞게 바꿉니다.
+3. **백엔드**: STS에서 `middleProject`를 Maven 프로젝트로 가져와 `com.mbc.mid.MiddleProjectApplication`을 실행합니다. (Lombok이 필요합니다. 아래 설치 방법 참고)
+4. **프론트엔드**: 터미널에서 실행합니다.
+   ```
+   cd 260126-project
+   npm install
+   npm run dev
+   ```
 
 <details>
-<summary><b>LOMBOK 적용 방법</b></summary>
+<summary><b>STS에 Lombok 설치하기</b></summary>
 
-1. C:\Users\사용자이름\.m2\repository\org\projectlombok\lombok\버전\ **lombok-xxx.jar 실행**
-2. 왼쪽 하단의 **[Specify location...]** 버튼 클릭
-3. **SpringToolsForEclipse.exe** (SpringToolSuite4.exe) 선택
-4. 우측 하단의 **[Install / Update]** 버튼 클릭
-5. **SpringToolsForEclipse** 다시 실행
-6. **Project ➔ Clean**
-
-**또는**
-
-1. C:\Users\사용자이름\.m2\repository\org\projectlombok\lombok\버전\ **lombok-xxx.jar 복사**
-2. C:\sts-5.0.1.RELEASE\ 로 이동 후, **lombok.jar 붙여넣기** (SpringToolsForEclipse.exe와 lombok.jar 나란히)
-3. **SpringToolsForEclipse.ini** 메모장으로 실행
-4. 맨 아랫줄에 **-javaagent:lombok.jar** (-javaagent:C:\sts-5.0.1.RELEASE\lombok.jar) 붙여넣기
-5. **SpringToolsForEclipse** 다시 실행
+1. Maven이 받아 둔 `C:\Users\<사용자>\.m2\repository\org\projectlombok\lombok\<버전>\lombok-<버전>.jar`를 실행합니다.
+2. **Specify location...** 에서 STS 실행 파일(`SpringToolsForEclipse.exe`)을 고르고 **Install / Update**를 누릅니다.
+3. STS를 다시 켜고 **Project → Clean**을 합니다.
 
 </details>
 
